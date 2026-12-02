@@ -10,15 +10,19 @@ export function addToCart(
   product: Product,
   quantity = 1,
 ): CartItem[] {
+  if (product.stock <= 0 || quantity <= 0) {
+    return cart
+  }
+
   const existing = cart.find((item) => item.product.id === product.id)
   if (existing) {
     return cart.map((item) =>
       item.product.id === product.id
-        ? { ...item, quantity: item.quantity + quantity }
+        ? { ...item, quantity: Math.min(item.quantity + quantity, product.stock) }
         : item,
     )
   }
-  return [...cart, { product, quantity }]
+  return [...cart, { product, quantity: Math.min(quantity, product.stock) }]
 }
 
 export function removeFromCart(cart: CartItem[], productId: number): CartItem[] {
@@ -34,7 +38,9 @@ export function updateQuantity(
     return removeFromCart(cart, productId)
   }
   return cart.map((item) =>
-    item.product.id === productId ? { ...item, quantity } : item,
+    item.product.id === productId
+      ? { ...item, quantity: Math.min(quantity, item.product.stock) }
+      : item,
   )
 }
 

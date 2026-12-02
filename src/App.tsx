@@ -1,61 +1,78 @@
 import { useState } from 'react'
 import Header from './components/Header'
-import Banner from './components/Banner'
-import CategoryList from './components/CategoryList'
+import SearchBar from './components/SearchBar'
 import ProductList from './components/ProductList'
+import CartPanel from './components/CartPanel'
 import Footer from './components/Footer'
 import { products } from './data/products'
+import type { Product } from './data/products'
 import { filterProducts, getCategories } from './utils/product'
+import type { SortOrder } from './utils/product'
+import {
+  addToCart,
+  countItems,
+  removeFromCart,
+  updateQuantity,
+} from './utils/cart'
+import type { CartItem } from './utils/cart'
 import './App.css'
 
 function App() {
-  const [selectedCategory, setSelectedCategory] = useState('Tất cả')
-  const [cartCount, setCartCount] = useState(0)
-  const categories = ['Tất cả', ...getCategories(products)]
-  const visibleProducts =
-    selectedCategory === 'Tất cả'
-      ? products
-      : filterProducts(products, { category: selectedCategory })
-  const cheapProducts = filterProducts(products, {
-    maxPrice: 300000,
-    sort: 'asc',
+  const [cart, setCart] = useState<CartItem[]>([])
+  const [keyword, setKeyword] = useState('')
+  const [category, setCategory] = useState('')
+  const [sort, setSort] = useState<SortOrder | ''>('')
+  const [showCart, setShowCart] = useState(false)
+
+  const visibleProducts = filterProducts(products, {
+    keyword,
+    category: category || undefined,
+    sort: sort || undefined,
   })
-  const electronics = filterProducts(products, { category: 'Điện tử' })
-  const lowStockProducts = products.filter(
-    (product) => product.stock >= 1 && product.stock <= 5,
-  )
+
+  const handleAdd = (product: Product) => {
+    setCart((previousCart) => addToCart(previousCart, product))
+    setShowCart(true)
+  }
+
+  const handleChangeQuantity = (productId: number, quantity: number) => {
+    setCart((previousCart) => updateQuantity(previousCart, productId, quantity))
+  }
+
+  const handleRemove = (productId: number) => {
+    setCart((previousCart) => removeFromCart(previousCart, productId))
+  }
 
   return (
     <>
-      <Header cartCount={cartCount} />
+      <Header
+        cartCount={countItems(cart)}
+        onCartClick={() => setShowCart((isOpen) => !isOpen)}
+      />
       <main>
-        <Banner />
-        <CategoryList
-          categories={categories}
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
+        <SearchBar
+          keyword={keyword}
+          category={category}
+          sort={sort}
+          categories={getCategories(products)}
+          onKeywordChange={setKeyword}
+          onCategoryChange={setCategory}
+          onSortChange={setSort}
         />
         <ProductList
-          title={selectedCategory === 'Tất cả' ? 'Sản phẩm nổi bật' : selectedCategory}
+          title="Sản phẩm"
           items={visibleProducts}
-          onAddToCart={() => setCartCount((count) => count + 1)}
-        />
-        <ProductList
-          title="Giá dưới 300.000 đ"
-          items={cheapProducts}
-          onAddToCart={() => setCartCount((count) => count + 1)}
-        />
-        <ProductList
-          title="Đồ điện tử"
-          items={electronics}
-          onAddToCart={() => setCartCount((count) => count + 1)}
-        />
-        <ProductList
-          title="Sản phẩm sắp hết hàng"
-          items={lowStockProducts}
-          onAddToCart={() => setCartCount((count) => count + 1)}
+          onAdd={handleAdd}
         />
       </main>
+      {showCart && (
+        <CartPanel
+          items={cart}
+          onChangeQuantity={handleChangeQuantity}
+          onRemove={handleRemove}
+          onClose={() => setShowCart(false)}
+        />
+      )}
       <Footer />
     </>
   )

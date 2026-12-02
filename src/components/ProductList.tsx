@@ -4,10 +4,10 @@ import type { Product } from '../data/products'
 type ProductListProps = {
   title: string
   items: Product[]
-  onAddToCart: () => void
+  onAdd: (product: Product) => void
 }
 
-export default function ProductList({ title, items, onAddToCart }: ProductListProps) {
+export default function ProductList({ title, items, onAdd }: ProductListProps) {
   return (
     <section className="container products-section" id="products">
       <div className="section-heading">
@@ -23,12 +23,12 @@ export default function ProductList({ title, items, onAddToCart }: ProductListPr
             <ProductCard
               key={product.id}
               product={product}
-              onAddToCart={onAddToCart}
+              onAdd={onAdd}
             />
           ))}
         </div>
       ) : (
-        <p className="empty-products">Chưa có sản phẩm trong danh mục này.</p>
+        <p className="empty-products">Không tìm thấy sản phẩm phù hợp.</p>
       )}
     </section>
   )
