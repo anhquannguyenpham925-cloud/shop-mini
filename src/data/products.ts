@@ -57,4 +57,22 @@ export const products: Product[] = [
     category: 'Điện tử',
     stock: 15,
   },
+  {
+    id: 7,
+    name: 'Túi đeo chéo',
+    price: 320000,
+    image: '/images/tui-deo-cheo.png',
+    category: 'Phụ kiện',
+    stock: 10,
+    description: 'Túi đeo chéo nhỏ gọn, dây đeo điều chỉnh được, phong cách thời trang cho đi chơi.',
+  },
+  {
+    id: 8,
+    name: 'Giày đi bộ',
+    price: 480000,
+    image: '/images/giay-di-bo.jpg',
+    category: 'Thời trang',
+    stock: 14,
+    description: 'Giày đi bộ nhẹ, đế êm, thoáng khí và hỗ trợ bàn chân khi vận động lâu.',
+  },
 ]
