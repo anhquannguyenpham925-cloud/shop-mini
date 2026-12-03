@@ -1,33 +1,27 @@
-type HeaderProps = {
-  cartCount: number
-  onCartClick: () => void
-}
+import { Link, NavLink } from 'react-router'
+import { useCart } from '../hooks/useCart'
 
-export default function Header({ cartCount, onCartClick }: HeaderProps) {
+export default function Header() {
+  const { count } = useCart()
+
   return (
     <header className="header">
       <div className="container header-inner">
-        <a href="#" className="logo" aria-label="ShopMini - Trang chủ">
+        <Link to="/" className="logo" aria-label="ShopMini - Trang chủ">
           shop<span>mini</span>
           <span className="logo-dot">.</span>
-        </a>
+        </Link>
         <nav className="nav" aria-label="Điều hướng chính">
-          <a className="nav-active" href="#">
+          <NavLink to="/" end>
             Trang chủ
-          </a>
-          <a href="#products">Sản phẩm</a>
-          <a href="#footer">Về chúng tôi</a>
+          </NavLink>
+          <NavLink to="/about">Giới thiệu</NavLink>
         </nav>
-        <button
-          className="cart-link"
-          type="button"
-          aria-label={`Giỏ hàng, ${cartCount} sản phẩm`}
-          onClick={onCartClick}
-        >
+        <Link to="/cart" className="cart-link" aria-label={`Giỏ hàng, ${count} sản phẩm`}>
           <span aria-hidden="true">🛍</span>
           <span className="cart-label">Giỏ hàng</span>
-          <span className="cart-count">{cartCount}</span>
-        </button>
+          <span className="cart-count">{count}</span>
+        </Link>
       </div>
     </header>
   )

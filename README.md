@@ -1,6 +1,6 @@
 # ShopMini
 
-Trang chủ cửa hàng ShopMini được xây dựng bằng React, TypeScript và Vite. Giao diện có danh mục lọc sản phẩm, thẻ sản phẩm, giỏ hàng và bố cục đáp ứng trên điện thoại.
+Ứng dụng cửa hàng nhiều trang được xây dựng bằng React, TypeScript, React Router và Vite. Dữ liệu sản phẩm được tải từ JSON tĩnh trong `public/data/products.json`; giỏ hàng dùng Context và được lưu trong Local Storage.
 
 ## Chạy dự án
 
@@ -22,18 +22,24 @@ npm run lint
 
 ## Tính năng
 
-- Hiển thị sáu sản phẩm mẫu từ `src/data/products.ts`.
-- Lọc sản phẩm theo danh mục.
-- Cập nhật số lượng giỏ hàng khi thêm sản phẩm.
-- Vô hiệu hóa nút mua và hiển thị nhãn khi sản phẩm hết hàng.
+- Trang chủ `/` với tìm kiếm, lọc danh mục và sắp xếp theo giá.
+- Chi tiết sản phẩm `/products/:id`, danh mục `/category/:name`, giỏ hàng `/cart`, giới thiệu `/about` và trang 404.
+- Header và Footer dùng chung qua Layout; điều hướng nội bộ không tải lại trang.
+- Giỏ hàng dùng chung qua Context, giới hạn số lượng theo tồn kho và được giữ lại sau khi tải lại trang.
+- Trang chi tiết gợi ý sản phẩm cùng danh mục; giỏ hàng có thể xóa từng sản phẩm hoặc xóa hết.
 - Bố cục co giãn phù hợp với màn hình nhỏ.
 
 ## Cấu trúc chính
 
 ```text
 src/
-├── components/   # Header, Banner, CategoryList, ProductCard, ProductList, Footer
-├── data/         # Dữ liệu sản phẩm
-├── App.tsx
-└── App.css
+├── components/   # Layout, Header, Footer, Banner, danh mục và thẻ sản phẩm
+├── context/      # CartContext
+├── data/         # Kiểu Product và dữ liệu mẫu cho playground
+├── hooks/        # useCart
+├── pages/        # Các trang theo route
+├── services/     # Đọc dữ liệu sản phẩm
+└── utils/        # Giỏ hàng, lọc sản phẩm và định dạng giá
 ```
+
+Danh sách sản phẩm chạy trong ứng dụng được phục vụ tại `/data/products.json`.
